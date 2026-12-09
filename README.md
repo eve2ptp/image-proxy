@@ -6,15 +6,30 @@
 VPS + Docker
 
 ## 配置
-修改 `docker-compose.yml` 映射端口  
-修改 `config/nginx.conf` 禁漫画域名，token 防止被滥用  
-在 Cloudflare 新建 Tunnel `image-proxy.<your_domain>`，指向 http://localhost:<映射端口>
+1. 按需修改 `docker-compose.yml` 映射端口与 `conf/nginx.conf` 中的 Referer 策略
+2. 生成随机 Token 并写入 `.env`（防止代理被滥用）：
+   ```sh
+   # Linux（无需额外依赖，推荐）
+   cat /proc/sys/kernel/random/uuid
+
+   # 其他常用方式（任选其一）
+   uuidgen
+   openssl rand -hex 16
+   python3 -c 'import uuid; print(uuid.uuid4())'
+   ```
+   一键生成并创建 `.env`：
+   ```sh
+   echo "AUTH_TOKEN=$(cat /proc/sys/kernel/random/uuid)" > .env
+   ```
+   > Token 建议使用标准 UUID 或 `openssl rand -hex 16`（仅含字母、数字、`-`，避免包含 `/`、`?`、`#`、`~` 等特殊字符）。
+3. 在 Cloudflare 新建 Tunnel `image-proxy.<your_domain>`，指向 `http://localhost:<映射端口>`
 
 ## 启动
 ```sh
-mkdir {cache,logs}
 docker compose up -d
 ```
+
+> 如需尝试 Cloudflare Workers 无服务器部署方案，见 [cloudflare-worker/README.md](./cloudflare-worker/README.md)。
 
 ## 测试
 `https://image-proxy.<your_domain>/<token>/?url=https://cdn-msp2.18comic.vip/templates/frontend/airav/img/title-png/title-circle.png`

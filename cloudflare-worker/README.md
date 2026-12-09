@@ -24,7 +24,7 @@ cd cloudflare-worker
 # 1. 登录 Cloudflare
 npx wrangler login
 
-# 2. 设置鉴权 Token（可复用你现有的 UUID，或生成新的）
+# 2. 生成并设置鉴权 Token（可用 `cat /proc/sys/kernel/random/uuid`、`uuidgen` 或 `openssl rand -hex 16` 生成）
 npx wrangler secret put AUTH_TOKEN
 
 # 3. （可选）编辑 wrangler.toml 取消 routes 注释绑定自定义域名，并按需填写 ALLOWED_HOSTS
