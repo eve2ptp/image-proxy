@@ -1,0 +1,5 @@
+.env
+cache/*
+!cache/.gitkeep
+logs/*
+!logs/.gitkeep

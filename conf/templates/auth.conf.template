@@ -1,0 +1,4 @@
+map $req_token $token_valid {
+    default 0;
+    "${AUTH_TOKEN}" 1;
+}
