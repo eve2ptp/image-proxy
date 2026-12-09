@@ -1,0 +1,22 @@
+name = "image-proxy"
+main = "src/index.js"
+compatibility_date = "2026-04-01"
+
+# 强烈建议绑定自定义域名：
+# 1. caches.default 边缘缓存仅在自定义域名下生效（*.workers.dev 不会真正缓存）
+# 2. 避免 *.workers.dev 在部分网络环境无法直连
+# routes = [
+#   { pattern = "img.example.com", custom_domain = true }
+# ]
+
+[vars]
+# 可选：允许代理的上游域名后缀白名单（逗号分隔）；留空则仅使用 SSRF 黑名单 + 图片后缀校验
+# 推荐只放行自己实际用到的域名，例如：
+# ALLOWED_HOSTS = "jmcomic1.me,18comic.vip"
+ALLOWED_HOSTS = ""
+
+# 边缘缓存与浏览器缓存时长（秒），默认 30 天
+CACHE_TTL = "2592000"
+
+# 鉴权 Token 请不要写死在这里，部署后通过 Secret 注入：
+# npx wrangler secret put AUTH_TOKEN
