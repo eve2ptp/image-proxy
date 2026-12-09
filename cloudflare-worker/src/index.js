@@ -298,7 +298,10 @@ export default {
     }
     outHeaders.set("Cache-Control", `public, max-age=${cacheTtl}`);
     outHeaders.set("X-Content-Type-Options", "nosniff");
-    outHeaders.set("Content-Security-Policy", "default-src 'none'; sandbox");
+    outHeaders.set(
+      "Content-Security-Policy",
+      "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline';"
+    );
     outHeaders.set("Access-Control-Allow-Origin", "*");
     outHeaders.set("X-Cache-Status", "MISS");
 

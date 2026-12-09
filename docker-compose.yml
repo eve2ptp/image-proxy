@@ -22,3 +22,9 @@ services:
       - TZ=Asia/Shanghai
       - AUTH_TOKEN=${AUTH_TOKEN:?请在 .env 文件中设置 AUTH_TOKEN}
       - NGINX_ENVSUBST_FILTER=^AUTH_TOKEN$
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
